@@ -3,21 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ที่เที่ยว | เที่ยวบ้านเรา</title>
+<title>ที่เที่ยวและร้านอาหาร 8 อำเภอ | เที่ยวบ้านเรา</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
     <h1>เที่ยวบ้านเรา</h1>
-    <p>แนะนำสถานที่ท่องเที่ยว จังหวัดประจวบคีรีขันธ์</p>
+    <p>แนะนำสถานที่ท่องเที่ยวและร้านอาหาร จังหวัดประจวบคีรีขันธ์</p>
 </header>
 
 <nav>
 <ul>
     <li><a href="index.html">หน้าแรก</a></li>
-    <li><a class="active" href="places.html">ที่เที่ยว</a></li>
-    <li><a href="food.html">อาหาร</a></li>
+    <li><a class="active" href="#places-section">ที่เที่ยว</a></li>
+    <li><a href="#food-section">อาหาร</a></li>
     <li><a href="plan.html">วางแผนเที่ยว</a></li>
     <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
     <li><a href="login.html">เข้าสู่ระบบ</a></li>
@@ -25,51 +26,377 @@
 </nav>
 
 <main class="container">
-    <h2 class="section-title">สถานที่ท่องเที่ยวแนะนำ</h2>
-
-    <div class="cards">
-        <article class="card">
-            <img src="images/lukmuang.jpg" alt="ศาลหลักเมืองประจวบคีรีขันธ์">
-            <div class="card-content">
-                <span class="tag">สถานที่สำคัญ</span>
-                <h3>ศาลหลักเมืองประจวบคีรีขันธ์</h3>
-                <p>ศาลหลักเมืองเป็นสถานที่สำคัญคู่บ้านคู่เมืองของจังหวัด ตั้งอยู่บนถนนสละชีพ ตรงข้ามศาลากลางจังหวัด และอยู่ใกล้เขาช่องกระจก</p>
-                <div class="info-box">
-                    <strong>เวลาเปิดให้เข้าชม</strong>
-                    <p>ทุกวัน เวลา 08.00–19.00 น.</p>
-                </div>
-                <div class="info-box">
-                    <strong>จุดเด่น</strong>
-                    <p>มีสถาปัตยกรรมแบบจตุรมุข และองค์ปรางค์ 9 ชั้น เสาหลักเมืองทำจากไม้ตะเคียน มีชื่อว่า “จตุโชค”</p>
-                </div>
-                <div class="info-box">
-                    <strong>กิจกรรมแนะนำ</strong>
-                    <p>สักการะเสาหลักเมือง ชมสถาปัตยกรรม และถ่ายภาพเป็นที่ระลึก</p>
-                </div>
-            </div>
-        </article>
-
-        <article class="card">
-            <img src="images/Kaow.jpg" alt="เขาช่องกระจก">
-            <div class="card-content">
-                <span class="tag">จุดชมวิว</span>
-                <h3>เขาช่องกระจก</h3>
-                <p>ตั้งอยู่ด้านหลังศาลากลางจังหวัด เป็นภูเขาที่มีช่องทะลุบริเวณด้านเหนือคล้ายกรอบกระจก และเป็นสัญลักษณ์สำคัญของเมืองประจวบคีรีขันธ์</p>
-                <div class="info-box">
-                    <strong>เวลาเปิดให้เข้าชม</strong>
-                    <p>ทุกวัน เวลา 05.00–20.00 น.</p>
-                </div>
-                <div class="info-box">
-                    <strong>จุดเด่น</strong>
-                    <p>มีบันไดคอนกรีตประมาณ 396 ขั้น เมื่อขึ้นไปถึงยอดจะสามารถชมวิวเมืองและอ่าวต่าง ๆ ได้แบบ 360 องศา</p>
-                </div>
-                <div class="info-box">
-                    <strong>กิจกรรมแนะนำ</strong>
-                    <p>เดินขึ้นชมวิวเมือง สักการะพระพุทธบาทจำลอง และชมพระอาทิตย์ขึ้น</p>
-                </div>
-            </div>
-        </article>
+    <!-- ช่องค้นหาด้วย Bootstrap -->
+    <div class="row justify-content-center my-4">
+        <div class="col-md-8 col-lg-6">
+            <form class="d-flex" role="search" onsubmit="searchCards(event)">
+                <input id="searchInput" class="form-control me-2" type="search" placeholder="ค้นหาที่เที่ยว ร้านอาหาร เมนู หรือชื่ออำเภอ..." aria-label="Search" onkeyup="filterCards()">
+                <button class="btn btn-primary" type="submit">ค้นหา</button>
+            </form>
+        </div>
     </div>
+
+    <!-- ==================== ส่วนที่ 1: สถานที่ท่องเที่ยว 8 อำเภอ ==================== -->
+    <section id="places-section">
+        <h2 class="section-title">สถานที่ท่องเที่ยว 8 อำเภอ จังหวัดประจวบคีรีขันธ์</h2>
+
+        <div class="intro">
+            <p>รวมสถานที่ท่องเที่ยวชื่อดังของจังหวัดประจวบคีรีขันธ์ ครบทั้ง 8 อำเภอ อำเภอละ 3 แห่ง พร้อมพิกัดแผนที่สำหรับวางแผนการเดินทาง</p>
+        </div>
+
+        <!-- 1. อำเภอเมืองประจวบคีรีขันธ์ -->
+        <h3 class="section-title" style="margin-top: 30px;">1. อำเภอเมืองประจวบคีรีขันธ์</h3>
+        <div class="cards">
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="อ่าวมะนาว">
+                <div class="card-content">
+                    <h3>อ่าวมะนาว (อ.เมืองประจวบคีรีขันธ์)</h3>
+                    <p>ชายหาดโค้งสวย น้ำทะเลใส หาดทรายสะอาด เหมาะสำหรับพักผ่อนและเล่นน้ำ ตั้งอยู่ในเขตปลอดภัยกองบิน 5</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=อ่าวมะนาว+อำเภอเมืองประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="เขาช่องกระจก">
+                <div class="card-content">
+                    <h3>เขาช่องกระจก (อ.เมืองประจวบคีรีขันธ์)</h3>
+                    <p>จุดชมวิวเมืองสามอ่าวแบบ 360 องศา บนยอดเขามีพระธาตุและรอยพระพุทธบาทจำลองให้สักการะ</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=เขาช่องกระจก+อำเภอเมืองประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=800&q=80" alt="อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ">
+                <div class="card-content">
+                    <h3>อุทยานวิทยาศาสตร์พระจอมเกล้า ณ หว้ากอ (อ.เมืองประจวบคีรีขันธ์)</h3>
+                    <p>แหล่งเรียนรู้ด้านวิทยาศาสตร์ ดาราศาสตร์ และพิพิธภัณฑ์สัตว์น้ำขนาดใหญ่ริมชายฝั่งทะเลหว้ากอ</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=อุทยานวิทยาศาสตร์พระจอมเกล้า+ณ+หว้ากอ" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+        </div>
+
+        <!-- 2. อำเภอกุยบุรี -->
+        <h3 class="section-title" style="margin-top: 30px;">2. อำเภอกุยบุรี</h3>
+        <div class="cards">
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1564760055775-d63b17a55c44?auto=format&fit=crop&w=800&q=80" alt="อุทยานแห่งชาติกุยบุรี">
+                <div class="card-content">
+                    <h3>อุทยานแห่งชาติกุยบุรี (อ.กุยบุรี)</h3>
+                    <p>แหล่งท่องเที่ยวเชิงอนุรักษ์ชื่อดัง จุดชมช้างป่าและกระทิงในธรรมชาติที่สมบูรณ์ที่สุดแห่งหนึ่งของไทย</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=อุทยานแห่งชาติกุยบุรี+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80" alt="หาดบ่อนอก">
+                <div class="card-content">
+                    <h3>หาดบ่อนอก (อ.กุยบุรี)</h3>
+                    <p>ชายหาดเงียบสงบ บรรยากาศวิถีชุมชนชาวประมงพื้นบ้าน เหมาะแก่การพักผ่อนและชมพระอาทิตย์ขึ้น</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=หาดบ่อนอก+กุยบุรี+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" alt="อ่างเก็บน้ำยางชุม">
+                <div class="card-content">
+                    <h3>อ่างเก็บน้ำยางชุม (อ.กุยบุรี)</h3>
+                    <p>จุดชมวิวทิวเขาและผืนน้ำอันกว้างใหญ่ อากาศเย็นสบาย เหมาะสำหรับถ่ายรูปและพักผ่อนหย่อนใจ</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=อ่างเก็บน้ำยางชุม+กุยบุรี+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+        </div>
+
+        <!-- 3. อำเภอทับสะแก -->
+        <h3 class="section-title" style="margin-top: 30px;">3. อำเภอทับสะแก</h3>
+        <div class="cards">
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=800&q=80" alt="อุทยานแห่งชาติน้ำตกห้วยยาง">
+                <div class="card-content">
+                    <h3>อุทยานแห่งชาติน้ำตกห้วยยาง (อ.ทับสะแก)</h3>
+                    <p>น้ำตกสวยท่ามกลางผืนป่าเขียวขจี มีหลายชั้นให้เดินศึกษาธรรมชาติและเล่นน้ำเย็นสดชื่น</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=อุทยานแห่งชาติน้ำตกห้วยยาง+ทับสะแก" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="อุทยานแห่งชาติหาดวนกร">
+                <div class="card-content">
+                    <h3>อุทยานแห่งชาติหาดวนกร (อ.ทับสะแก)</h3>
+                    <p>ชายหาดยาวร่มรื่นด้วยทิวสนทะเล มีจุดกางเต็นท์ริมทะเล และเป็นจุดดำน้ำตื้นดูปะการังที่เกาะจาน</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=อุทยานแห่งชาติหาดวนกร+ทับสะแก" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80" alt="วัดทางสาย">
+                <div class="card-content">
+                    <h3>วัดทางสาย - พระมหาธาตุเจดีย์ภักดีประกาศ (อ.ทับสะแก)</h3>
+                    <p>พระมหาธาตุเจดีย์ริมทะเลเขาธงชัย สถาปัตยกรรมงดงามอลังการ พร้อมจุดชมวิวโค้งอ่าวบ้านกรูด</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=วัดทางสาย+ทับสะแก+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+        </div>
+
+        <!-- 4. อำเภอบางสะพาน -->
+        <h3 class="section-title" style="margin-top: 30px;">4. อำเภอบางสะพาน</h3>
+        <div class="cards">
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=800&q=80" alt="หาดบ้านกรูด">
+                <div class="card-content">
+                    <h3>หาดบ้านกรูด (อ.บางสะพาน)</h3>
+                    <p>ชายหาดกว้างขวางแนวต้นมะพร้าวเรียงราย บรรยากาศเงียบสงบ มีที่พักและร้านอาหารทะเลตลอดแนวหาด</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=หาดบ้านกรูด+บางสะพาน+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=800&q=80" alt="เกาะทะลุ">
+                <div class="card-content">
+                    <h3>เกาะทะลุ (อ.บางสะพาน)</h3>
+                    <p>เกาะสวยน้ำใสระดับพรีเมียม โดดเด่นด้วยช่องหินทะลุกลางหน้าผา เป็นจุดดำน้ำดูปะการังและฝูงปลาขึ้นชื่อ</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=เกาะทะลุ+บางสะพาน+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=800&q=80" alt="อ่าวบ่อทองหลาง">
+                <div class="card-content">
+                    <h3>อ่าวบ่อทองหลาง (อ.บางสะพาน)</h3>
+                    <p>อ่าวโค้งรูปครึ่งวงกลม น้ำทะเลตื้นใสสีมรกต ช่วงน้ำลดจะเห็นทะเลแหวกเชื่อมไปยังเกาะขนาดเล็ก</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=อ่าวบ่อทองหลาง+บางสะพาน+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+        </div>
+
+        <!-- 5. อำเภอบางสะพานน้อย -->
+        <h3 class="section-title" style="margin-top: 30px;">5. อำเภอบางสะพานน้อย</h3>
+        <div class="cards">
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="อ่าวบางเบิด">
+                <div class="card-content">
+                    <h3>อ่าวบางเบิด (อ.บางสะพานน้อย)</h3>
+                    <p>ชายหาดโค้งสวยมีหน้าผาหินทรายแดงเป็นเอกลักษณ์ บรรยากาศเป็นส่วนตัวและเงียบสงบ</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=อ่าวบางเบิด+บางสะพานน้อย+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1509316785289-025f5b846b35?auto=format&fit=crop&w=800&q=80" alt="เนินทรายงาม">
+                <div class="card-content">
+                    <h3>เนินทรายงาม Sand Dune (อ.บางสะพานน้อย)</h3>
+                    <p>เนินทรายธรรมชาติขนาดใหญ่ริมทะเลแห่งเดียวในไทย เกิดจากการพัดพาของลมทะเล สวยงามแปลกตา</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=เนินทรายงาม+บางสะพานน้อย+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1559128010-7c1ad6e1b6a5?auto=format&fit=crop&w=800&q=80" alt="เกาะสังข์-เกาะสิงห์">
+                <div class="card-content">
+                    <h3>เกาะสังข์ - เกาะสิงห์ (อ.บางสะพานน้อย)</h3>
+                    <p>แหล่งดำน้ำตื้นและตกปลาธรรมชาติ น้ำทะเลใสสะอาด มีแนวปะการังน้ำตื้นที่อุดมสมบูรณ์</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=เกาะสิงห์+บางสะพานน้อย+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+        </div>
+
+        <!-- 6. อำเภอปราณบุรี -->
+        <h3 class="section-title" style="margin-top: 30px;">6. อำเภอปราณบุรี</h3>
+        <div class="cards">
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80" alt="วนอุทยานปราณบุรี">
+                <div class="card-content">
+                    <h3>วนอุทยานปราณบุรี (อ.ปราณบุรี)</h3>
+                    <p>เส้นทางเดินศึกษาธรรมชาติป่าชายเลนบนสะพานไม้ทอดยาว ร่มรื่น พร้อมจุดชมวิวทุ่งโปรงทอง</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=วนอุทยานปราณบุรี+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=800&q=80" alt="หาดเขากะโหลก">
+                <div class="card-content">
+                    <h3>หาดเขากะโหลก (อ.ปราณบุรี)</h3>
+                    <p>ชายหาดสวยงามที่มีภูเขาหินปูนรูปร่างคล้ายหัวกะโหลกตั้งเด่นเป็นสง่า มีเส้นทางเดินขึ้นจุดชมวิว</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=เขากะโหลก+ปราณบุรี+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" alt="ถนนคนเดินปากน้ำปราณ">
+                <div class="card-content">
+                    <h3>ถนนคนเดินปากน้ำปราณ (อ.ปราณบุรี)</h3>
+                    <p>ตลาดย้อนยุคบรรยากาศอบอุ่น รวมของกินพื้นบ้าน อาหารทะเลปิ้งย่าง และสินค้าทำมือของชุมชน</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=ถนนคนเดินปากน้ำปราณ+ปราณบุรี" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+        </div>
+
+        <!-- 7. อำเภอหัวหิน -->
+        <h3 class="section-title" style="margin-top: 30px;">7. อำเภอหัวหิน</h3>
+        <div class="cards">
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?auto=format&fit=crop&w=800&q=80" alt="หาดหัวหิน">
+                <div class="card-content">
+                    <h3>หาดหัวหิน (อ.หัวหิน)</h3>
+                    <p>ชายหาดตากอากาศยอดนิยมตลอดกาล หาดทรายขาวละเอียด มีกิจกรรมขี่ม้าริมหาดและคาเฟ่ริมทะเลมากมาย</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=หาดหัวหิน+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=800&q=80" alt="สถานีรถไฟหัวหิน">
+                <div class="card-content">
+                    <h3>สถานีรถไฟหัวหิน (อ.หัวหิน)</h3>
+                    <p>แลนด์มาร์กคลาสสิกคู่เมืองหัวหิน โดดเด่นด้วยพลับพลาพระมงกุฎเกล้าฯ สถาปัตยกรรมไม้สไตล์วิกตอเรีย</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=สถานีรถไฟหัวหิน+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="ตลาดซิเคด้า">
+                <div class="card-content">
+                    <h3>ตลาดซิเคด้า Cicada Market (อ.หัวหิน)</h3>
+                    <p>ตลาดนัดศิลปะและงานแฮนด์เมดยามค่ำคืน บรรยากาศร่มรื่นในสวน พร้อมดนตรีสดและโซนอาหารนานาชาติ</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=Cicada+Market+หัวหิน" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+        </div>
+
+        <!-- 8. อำเภอสามร้อยยอด -->
+        <h3 class="section-title" style="margin-top: 30px;">8. อำเภอสามร้อยยอด</h3>
+        <div class="cards">
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1528181304800-259b08848526?auto=format&fit=crop&w=800&q=80" alt="ถ้ำพระยานคร">
+                <div class="card-content">
+                    <h3>ถ้ำพระยานคร (อ.สามร้อยยอด)</h3>
+                    <p>ถ้ำขนาดใหญ่ที่มีพระที่นั่งคูหาคฤหาสน์ตั้งอยู่กลางโถงถ้ำ เมื่อแสงแดดส่องลงมากระทบจะงดงามตระการตา</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=ถ้ำพระยานคร+สามร้อยยอด+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=800&q=80" alt="บึงบัวสามร้อยยอด">
+                <div class="card-content">
+                    <h3>บึงบัวสามร้อยยอด (อ.สามร้อยยอด)</h3>
+                    <p>ทุ่งบัวหลวงและบึงน้ำจืดขนาดใหญ่มีฉากหลังเป็นภูเขาหินปูนสลับซับซ้อน มีสะพานไม้ให้เดินชมวิว</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=บึงบัวสามร้อยยอด+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=80" alt="จุดชมวิวเขาแดง">
+                <div class="card-content">
+                    <h3>จุดชมวิวเขาแดง (อ.สามร้อยยอด)</h3>
+                    <p>จุดชมพระอาทิตย์ขึ้นและวิวทิวทัศน์มุมสูงของอุทยานแห่งชาติเขาสามร้อยยอด ท้องทะเล และบ่อเลี้ยงกุ้ง</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=จุดชมวิวเขาแดง+สามร้อยยอด+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <hr class="my-5">
+
+    <!-- ==================== ส่วนที่ 2: อาหารและร้านอาหาร 8 อำเภอ ==================== -->
+    <section id="food-section">
+        <h2 class="section-title">อาหารและของอร่อยประจวบคีรีขันธ์</h2>
+
+        <div class="intro">
+            <p>จังหวัดประจวบคีรีขันธ์มีอาหารหลากหลาย โดยเฉพาะอาหารทะเลสด ๆ รวมถึงอาหารพื้นบ้านและของกินจากตลาดท้องถิ่นที่นักท่องเที่ยวสามารถเลือกชิมได้</p>
+        </div>
+
+        <div class="cards">
+            <article class="card">
+                <img src="images/images (1).jpg" alt="อาหารทะเล">
+                <div class="card-content">
+                    <h3>อาหารทะเล</h3>
+                    <p>อาหารทะเลสดใหม่ เช่น กุ้ง หอย ปู ปลา และหมึก สามารถนำมาปรุงเป็นอาหารได้หลากหลายเมนู</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="images/market1.jpg" alt="อาหารตลาด">
+                <div class="card-content">
+                    <h3>อาหารจากตลาดท้องถิ่น</h3>
+                    <p>มีอาหารปรุงสำเร็จ ของกินเล่น และขนมต่าง ๆ ให้เลือกซื้อ เหมาะสำหรับเดินชิมและสัมผัสบรรยากาศท้องถิ่น</p>
+                </div>
+            </article>
+
+            <article class="card">
+                <img src="images/pic2.png" alt="อาหารพื้นบ้าน">
+                <div class="card-content">
+                    <h3>อาหารพื้นบ้าน</h3>
+                    <p>ลิ้มลองอาหารท้องถิ่นที่มีรสชาติเป็นเอกลักษณ์ และเมนูที่สะท้อนวิถีชีวิตของคนในพื้นที่</p>
+                </div>
+            </article>
+        </div>
+
+        <h3 class="section-title" style="margin-top: 40px;">แนะนำร้านอาหารเด็ด 8 อำเภอ จังหวัดประจวบคีรีขันธ์</h3>
+
+        <div class="cards">
+            <!-- 1. อำเภอเมืองประจวบคีรีขันธ์ -->
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=80" alt="ร้านเพลินสมุทร อำเภอเมืองประจวบคีรีขันธ์">
+                <div class="card-content">
+                    <h3>1. ร้านเพลินสมุทร (อ.เมืองประจวบคีรีขันธ์)</h3>
+                    <p>ร้านอาหารทะเลบรรยากาศริมอ่าวประจวบฯ อาหารทะเลสดใหม่ รสชาติจัดจ้าน เมนูแนะนำ เช่น ปลาสำลีแดดเดียว ยำไข่แมงดา และต้มยำทะเล</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=ร้านเพลินสมุทร+อำเภอเมืองประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+
+            <!-- 2. อำเภอกุยบุรี -->
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=800&q=80" alt="ร้านครัวชมวาฬ อำเภอกุยบุรี">
+                <div class="card-content">
+                    <h3>2. ร้านครัวชมวาฬ (อ.กุยบุรี)</h3>
+                    <p>ร้านอาหารทะเลและอาหารพื้นบ้านขึ้นชื่อย่านหาดบ่อนอก-กุยบุรี วัตถุดิบสดจากเรือประมงพื้นบ้าน เมนูเด็ดคือ หมึกแดดเดียวทอด และแกงส้มพริกนก</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=ร้านครัวชมวาฬ+อำเภอกุยบุรี+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+
+            <!-- 3. อำเภอทับสะแก -->
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="ร้านสุนีย์ซีฟู้ด อำเภอทับสะแก">
+                <div class="card-content">
+                    <h3>3. ร้านสุนีย์ซีฟู้ด (อ.ทับสะแก)</h3>
+                    <p>ร้านอาหารทะเลเก่าแก่ริมชายหาดทับสะแก บรรยากาศเงียบสงบ อาหารจานใหญ่คุ้มค่า เมนูแนะนำ ได้แก่ ปูม้านึ่ง กุ้งอบวุ้นเส้น และหอยเชลล์ผัดฉ่า</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=ร้านสุนีย์ซีฟู้ด+อำเภอทับสะแก+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+
+            <!-- 4. อำเภอบางสะพาน -->
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=800&q=80" alt="ร้านน้องเมย์ ซีฟู้ด อำเภอบางสะพาน">
+                <div class="card-content">
+                    <h3>4. ร้านน้องเมย์ ซีฟู้ด (อ.บางสะพาน)</h3>
+                    <p>ร้านอาหารทะเลริมหาดบ้านกรูด วิวทะเลสวยงาม ลมเย็นสบาย รสชาติเข้มข้นถึงเครื่องแกง เมนูยอดนิยมคือ ปลาอินทรีทอดน้ำปลา และกรรเชียงปูนึ่ง</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=ร้านน้องเมย์+ซีฟู้ด+บ้านกรูด+บางสะพาน" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+
+            <!-- 5. อำเภอบางสะพานน้อย -->
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80" alt="ร้านครัวริมคลองบางเบิด อำเภอบางสะพานน้อย">
+                <div class="card-content">
+                    <h3>5. ร้านครัวริมคลองบางเบิด (อ.บางสะพานน้อย)</h3>
+                    <p>ร้านอาหารพื้นบ้านและซีฟู้ดบรรยากาศเป็นกันเองใกล้อ่าวบางเบิด เสิร์ฟอาหารทะเลสด ๆ ราคาย่อมเยา เมนูห้ามพลาดคือ หมึกผัดน้ำดำ และยำสามกรอบ</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=ครัวริมคลองบางเบิด+บางสะพานน้อย+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+
+            <!-- 6. อำเภอปราณบุรี -->
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?auto=format&fit=crop&w=800&q=80" alt="ร้านอุดมโภชนา อำเภอปราณบุรี">
+                <div class="card-content">
+                    <h3>6. ร้านอุดมโภชนา (อ.ปราณบุรี)</h3>
+                    <p>ร้านอาหารทะเลระดับตำนานย่านปากน้ำปราณ เปิดให้บริการมายาวนาน วัตถุดิบคัดพิเศษ เมนูขึ้นชื่อ ได้แก่ หมึกแดดเดียวทอด หอยตลับผัดน้ำพริกเผา</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=ร้านอุดมโภชนา+ปากน้ำปราณ+ปราณบุรี" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+
+            <!-- 7. อำเภอหัวหิน -->
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?auto=format&fit=crop&w=800&q=80" alt="ร้านสังเวียนซีฟู้ด อำเภอหัวหิน">
+                <div class="card-content">
+                    <h3>7. ร้านสังเวียนซีฟู้ด (อ.หัวหิน)</h3>
+                    <p>ร้านอาหารทะเลชื่อดังริมชายหาดหัวหิน บรรยากาศชิลติดทะเล อาหารออกไว รสชาติถูกปากทั้งคนไทยและต่างชาติ เมนูแนะนำคือ ปูม้าผัดผงกะหรี่ และหอยนางรมทรงเครื่อง</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=ร้านสังเวียนซีฟู้ด+หัวหิน+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+
+            <!-- 8. อำเภอสามร้อยยอด -->
+            <article class="card">
+                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80" alt="ร้านยกซดซีฟู้ด อำเภอสามร้อยยอด">
+                <div class="card-content">
+                    <h3>8. ร้านยกซดซีฟู้ด (อ.สามร้อยยอด)</h3>
+                    <p>ร้านอาหารทะเลเจ้าดังใกล้เขาสามร้อยยอด ซีฟู้ดสดใหม่ไซส์ใหญ่ น้ำจิ้มซีฟู้ดรสเด็ด เมนูแนะนำ ได้แก่ ปูไข่นึ่งนมสด กุ้งแม่น้ำเผา และปลากะพงทอดน้ำปลา</p>
+                    <p style="margin-top: 10px;"><a href="https://www.google.com/maps/search/?api=1&query=ร้านยกซดซีฟู้ด+สามร้อยยอด+ประจวบคีรีขันธ์" target="_blank" rel="noopener noreferrer">📍 ดูแผนที่ Google Maps</a></p>
+                </div>
+            </article>
+        </div>
+    </section>
 </main>
 
 <footer>
@@ -77,5 +404,20 @@
     <p>ใบงานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+function filterCards() {
+    const keyword = document.getElementById('searchInput').value.toLowerCase().trim();
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        const text = card.innerText.toLowerCase();
+        card.style.display = text.includes(keyword) ? '' : 'none';
+    });
+}
+function searchCards(event) {
+    event.preventDefault();
+    filterCards();
+}
+</script>
 </body>
 </html>
